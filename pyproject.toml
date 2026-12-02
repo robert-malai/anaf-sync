@@ -29,6 +29,9 @@ dependencies = [
     "pyoslog>=1.0 ; sys_platform == 'darwin'",
     "pywin32>=306 ; sys_platform == 'win32'",
     "filelock>=3.13",
+    # Imported directly by engine.py; 9.2 is where `wait_exponential_jitter`
+    # gained `multiplier` and deprecated `initial`.
+    "tenacity>=9.2",
 ]
 
 [project.optional-dependencies]
@@ -69,6 +72,10 @@ anaf-sync-tray = "anaf_sync.tray:main"
 [tool.uv]
 constraint-dependencies = [
     "cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    # The complement, so the Intel pin stays Intel's: left alone, uv prefers one
+    # version across forks and a `uv lock --upgrade` quietly drags every other
+    # platform down to 48.0.1 with it.
+    "cryptography>=49 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
 ]
 
 [dependency-groups]
@@ -138,6 +145,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "live: exercises the real ANAF production endpoints, strictly read-only (needs .env + `anafpy auth login`); opt in with ANAFPY_LIVE=1",
 ]
