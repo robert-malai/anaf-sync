@@ -311,7 +311,7 @@ async def _download_with_retry(
     # same treatment with the backoff growing into tens of seconds.
     async for attempt in AsyncRetrying(
         retry=retry_if_exception_type((AnafTransportError, AnafRateLimitError)),
-        wait=wait_exponential_jitter(initial=2.0, max=60.0),
+        wait=wait_exponential_jitter(multiplier=2.0, max=60.0),
         stop=stop_after_attempt(4),
         reraise=True,
     ):
