@@ -212,8 +212,8 @@ is one operators act on (see `release-notes/v0.2.1.md`).
 Robert's standard Python stack applies (see the `python-conventions` skill):
 Python 3.12+, `uv`, src layout, full type hints with `mypy --strict`,
 Pydantic v2 for anything structured, `pydantic-settings` for env config,
-`structlog` key-value logging, `httpx`/`tenacity` (via anafpy), `cyclopts` CLI
-(matching anafpy),
+`structlog` key-value logging, `httpx2` (via anafpy) and `tenacity`,
+`cyclopts` CLI (matching anafpy),
 `pytest` with pragmatic coverage. Google-style docstrings on public surfaces.
 
 Tests use fakes at the `EFacturaClient` seam (`tests/test_engine.py`) and
